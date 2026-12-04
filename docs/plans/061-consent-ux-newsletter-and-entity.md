@@ -71,7 +71,7 @@ Replace the markers in `src/lib/legal-constants.ts`:
 ```ts
 export const LEGAL_ENTITY = {
   name: "ABTalksOnAI",
-  proprietor: "Suman Shukla",
+  proprietor: "[former proprietor]",
   entityType: "Sole Proprietorship",
   tradingName: "ABTalks",
   address:
@@ -80,7 +80,7 @@ export const LEGAL_ENTITY = {
   registrationType: "Udyam Registration (MSME)",
   email: "team@abtalks.in",
   grievanceOfficer: {
-    name: "Suman Shukla",
+    name: "[former proprietor]",
     designation: "Proprietor and Grievance Officer",
     email: "team@abtalks.in",
     acknowledgeWithin: "24 hours",
@@ -184,7 +184,7 @@ This is the first schema change in this branch, and the Neon instance is shared 
 ## 8. Verification
 
 - `npx tsc --noEmit` and `next build` pass.
-- `/contact`, `/terms`, `/privacy` show **ABTalksOnAI**, Suman Shukla, the Ghaziabad address and `UDYAM-UP-29-0250625`. **Zero** `<<FILL` occurrences remain: `grep -rn "<<FILL" src/ content/ docs/` returns nothing.
+- `/contact`, `/terms`, `/privacy` show **ABTalksOnAI**, [former proprietor], the Ghaziabad address and `UDYAM-UP-29-0250625`. **Zero** `<<FILL` occurrences remain: `grep -rn "<<FILL" src/ content/ docs/` returns nothing.
 - Grep the repo for the PAN, bank account number, IFSC code and personal mobile from the Udyam certificate — each must return **nothing**. (Deliberately not reproduced here: writing them into a tracked file is itself the leak this check exists to prevent. Read them off the certificate when running the check.)
 - Fresh incognito: banner sits in the bottom-right, page scrolls and is clickable behind it, no dark overlay. Devtools shows no `abtalks_ref` / `abtalks_src` while the banner is ignored. Allow all → both appear; Deny → neither, and existing ones expire. Reload → no re-prompt. `/cookies` → Manage preferences reopens it.
 - Mobile viewport: banner clears the bottom nav.
@@ -205,7 +205,7 @@ feat(legal): corner cookie banner, newsletter opt-in, real entity details
   Server Action and middleware gating unchanged. Attribution still waits for
   an explicit choice.
 - Entity details published: ABTalksOnAI (sole proprietorship, proprietor
-  Suman Shukla), Ghaziabad address, Udyam UDYAM-UP-29-0250625. PAN, bank and
+  [former proprietor]), Ghaziabad address, Udyam UDYAM-UP-29-0250625. PAN, bank and
   personal mobile deliberately excluded.
 - NewsletterSubscription model + pre-checked opt-in on every signup form.
   Excluded from the submit gate so it can never block registration.

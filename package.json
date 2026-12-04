@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "check:names": "node scripts/check-banned-names.mjs",
+    "prebuild": "node scripts/check-banned-names.mjs",
     "build": "cross-env NODE_ENV=production prisma generate && cross-env NODE_ENV=production next build",
     "build:deploy": "cross-env NODE_ENV=production prisma migrate deploy && npm run build",
     "db:migrate:deploy": "prisma migrate deploy",
